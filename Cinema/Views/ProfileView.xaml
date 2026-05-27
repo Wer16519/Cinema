@@ -1,17 +1,96 @@
 ﻿<UserControl x:Class="Cinema.Views.ProfileView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks">
 
-    <Grid Background="#141414">
+    <Grid Background="{StaticResource BgGradient}">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel Margin="20">
-                <Border Background="#1A1A1A" Padding="30" Margin="0,20,0,20">
-                    <StackPanel>
-                        <TextBlock x:Name="NameText" FontSize="28" FontWeight="Bold" Foreground="White"/>
-                        <TextBlock x:Name="EmailText" FontSize="16" Foreground="#AAA" Margin="0,10,0,0"/>
-                        <TextBlock x:Name="RoleText" FontSize="14" Foreground="#E50914" Margin="0,5,0,0"/>
+            <StackPanel Margin="48,32,48,40">
+
+                <!-- Шапка профиля -->
+                <Border Background="{StaticResource SurfaceBrush}" CornerRadius="16"
+                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                        Padding="36,32" Margin="0,0,0,24">
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" BlurRadius="24" ShadowDepth="0" Opacity="0.4"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Аватар -->
+                        <Border Width="120" Height="120" CornerRadius="60" Background="{StaticResource AccentGradient}">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#E50914" BlurRadius="30" ShadowDepth="0" Opacity="0.5"/>
+                            </Border.Effect>
+                            <iconPacks:PackIconMaterial Kind="Account" Width="60" Height="60" Foreground="White"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Margin="32,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="NameText" Style="{StaticResource H1}" FontSize="32"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <iconPacks:PackIconMaterial Kind="EmailOutline" Width="16" Height="16"
+                                           Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="EmailText" Foreground="{StaticResource TextSecondaryBrush}"
+                                           FontSize="15" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Border x:Name="RoleBadge" Background="{StaticResource AccentBrush}" CornerRadius="6"
+                                    Padding="10,4" HorizontalAlignment="Left" Margin="0,12,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <iconPacks:PackIconMaterial x:Name="RoleIcon" Kind="Account" Width="12" Height="12"
+                                                               Foreground="White" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="RoleText" Foreground="White" FontWeight="Bold" FontSize="12"
+                                               Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Статистика -->
+                <UniformGrid Columns="3" Margin="0,24,0,24">
+                    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="22"
+                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="0,0,8,0">
+                        <StackPanel>
+                            <iconPacks:PackIconMaterial Kind="HeartOutline" Width="22" Height="22" Foreground="{StaticResource AccentBrush}"/>
+                            <TextBlock x:Name="FavCountText" Text="0" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,10,0,0"/>
+                            <TextBlock Text="В избранном" Style="{StaticResource Body}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="22"
+                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="4,0,4,0">
+                        <StackPanel>
+                            <iconPacks:PackIconMaterial Kind="StarOutline" Width="22" Height="22" Foreground="{StaticResource GoldBrush}"/>
+                            <TextBlock x:Name="RatingsCountText" Text="0" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,10,0,0"/>
+                            <TextBlock Text="Оценок поставлено" Style="{StaticResource Body}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="22"
+                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="8,0,0,0">
+                        <StackPanel>
+                            <iconPacks:PackIconMaterial Kind="CommentMultipleOutline" Width="22" Height="22" Foreground="#7AC9F5"/>
+                            <TextBlock x:Name="CommentsCountText" Text="0" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,10,0,0"/>
+                            <TextBlock Text="Комментариев" Style="{StaticResource Body}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- Дата регистрации -->
+                <Border Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="22"
+                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="CalendarCheckOutline" Width="22" Height="22"
+                                                   Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                        <StackPanel Margin="14,0,0,0">
+                            <TextBlock Text="Дата регистрации" Style="{StaticResource Muted}"/>
+                            <TextBlock x:Name="CreatedAtText" Foreground="White" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
                     </StackPanel>
                 </Border>
+
             </StackPanel>
         </ScrollViewer>
     </Grid>

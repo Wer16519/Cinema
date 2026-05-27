@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Input;
 using Cinema.Services;
 using Cinema.Views;
 
@@ -22,49 +23,41 @@ namespace Cinema
             LogoutBtn.Visibility = isAuth ? Visibility.Visible : Visibility.Collapsed;
             ProfileBtn.Visibility = isAuth ? Visibility.Visible : Visibility.Collapsed;
             FavoritesBtn.Visibility = isAuth ? Visibility.Visible : Visibility.Collapsed;
-            UserText.Visibility = isAuth ? Visibility.Visible : Visibility.Collapsed;
 
             if (isAuth && AuthService.Instance.CurrentUser != null)
             {
-                UserText.Text = $"👤 {AuthService.Instance.CurrentUser.Username}";
+                UserText.Text = AuthService.Instance.CurrentUser.Username;
             }
         }
 
-        // НОВЫЙ МЕТОД - ПЕРЕХОД НА ГЛАВНУЮ ПРИ КЛИКЕ НА ЛОГОТИП
-        private void LogoBtn_Click(object sender, RoutedEventArgs e)
-        {
-            NavigateToMovies();
-        }
-
-        private void LoginBtn_Click(object sender, RoutedEventArgs e)
-        {
-            MainFrame.Navigate(new LoginView());
-        }
-
+        private void LogoBtn_Click(object sender, RoutedEventArgs e) => NavigateToMovies();
+        private void LoginBtn_Click(object sender, RoutedEventArgs e) => MainFrame.Navigate(new LoginView());
         private void LogoutBtn_Click(object sender, RoutedEventArgs e)
         {
             AuthService.Instance.Logout();
             NavigateToMovies();
         }
+        private void ProfileBtn_Click(object sender, RoutedEventArgs e) => MainFrame.Navigate(new ProfileView());
+        private void FavoritesBtn_Click(object sender, RoutedEventArgs e) => MainFrame.Navigate(new FavoritesView());
 
-        private void ProfileBtn_Click(object sender, RoutedEventArgs e)
+        public void NavigateToMovies() => MainFrame.Navigate(new MoviesView());
+        public void NavigateToMovieDetail(int movieId) => MainFrame.Navigate(new MovieDetailView(movieId));
+
+        // ---- Кастомные кнопки окна -----
+        private void Header_MouseDown(object sender, MouseButtonEventArgs e)
         {
-            MainFrame.Navigate(new ProfileView());
+            if (e.ChangedButton == MouseButton.Left)
+            {
+                if (e.ClickCount == 2)
+                    WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+                else
+                    DragMove();
+            }
         }
 
-        private void FavoritesBtn_Click(object sender, RoutedEventArgs e)
-        {
-            MainFrame.Navigate(new FavoritesView());
-        }
-
-        public void NavigateToMovies()
-        {
-            MainFrame.Navigate(new MoviesView());
-        }
-
-        public void NavigateToMovieDetail(int movieId)
-        {
-            MainFrame.Navigate(new MovieDetailView(movieId));
-        }
+        private void MinimizeBtn_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+        private void MaximizeBtn_Click(object sender, RoutedEventArgs e) =>
+            WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+        private void CloseBtn_Click(object sender, RoutedEventArgs e) => Close();
     }
 }

@@ -12,9 +12,22 @@ namespace Cinema.Views
             var user = AuthService.Instance.CurrentUser;
             if (user != null)
             {
-                NameText.Text = user.FullName ?? user.Username;
+                NameText.Text = string.IsNullOrEmpty(user.FullName) ? user.Username : user.FullName;
                 EmailText.Text = user.Email;
-                RoleText.Text = user.Role == "admin" ? "Администратор" : "Пользователь";
+                RoleText.Text = user.Role == "admin" ? "АДМИНИСТРАТОР" : "ПОЛЬЗОВАТЕЛЬ";
+
+                CreatedAtText.Text = user.CreatedAt == default
+                    ? "—"
+                    : user.CreatedAt.ToString("d MMM yyyy");
+
+                // Статистика
+                try
+                {
+                    var db = DatabaseService.Instance;
+                    var favs = db.GetUserFavorites(user.Id);
+                    FavCountText.Text = favs.Count.ToString();
+                }
+                catch { }
             }
         }
     }

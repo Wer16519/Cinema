@@ -1,7 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using Cinema.Services;
-using Microsoft.Win32;
 
 namespace Cinema.Views
 {
@@ -20,7 +19,7 @@ namespace Cinema.Views
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
                 ErrorText.Text = "Заполните все поля";
-                ErrorText.Visibility = Visibility.Visible;
+                ErrorBox.Visibility = Visibility.Visible;
                 return;
             }
 
@@ -33,11 +32,10 @@ namespace Cinema.Views
             else
             {
                 ErrorText.Text = "Неверный логин или пароль";
-                ErrorText.Visibility = Visibility.Visible;
+                ErrorBox.Visibility = Visibility.Visible;
             }
         }
 
-        // НОВЫЙ МЕТОД - ПЕРЕХОД НА РЕГИСТРАЦИЮ
         private void RegisterBtn_Click(object sender, RoutedEventArgs e)
         {
             var mainWindow = (MainWindow)Application.Current.MainWindow;
